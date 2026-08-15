@@ -3,8 +3,9 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
+  Alert,
   ScrollView,
   Share,
   StyleSheet,
@@ -14,18 +15,37 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, radius } from "../../../constants/theme";
-import { getRecipeById } from "../../../data/recipes";
+import { getRecipeById, scaleIngredients } from "../../../data/recipes";
+import { useRecipeContext } from "../../../lib/RecipeContext";
 
 export default function RecipeDetail() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { favorites, toggleFavorite, addHistory, addToShopping } =
+    useRecipeContext();
 
   const recipe = useMemo(() => getRecipeById(id), [id]);
 
   const [checked, setChecked] = useState<Set<number>>(new Set());
-  const [favorite, setFavorite] = useState(false);
   const [servings, setServings] = useState(recipe?.servings ?? 1);
+
+  useEffect(() => {
+    if (recipe) {
+      addHistory(recipe.id);
+    }
+    setChecked(new Set());
+    setServings(recipe?.servings ?? 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recipe?.id]);
+
+  const favorite = favorites.includes(recipe?.id ?? "");
+
+  const ratio = recipe ? servings / recipe.servings : 1;
+  const scaledIngredients = recipe
+    ? scaleIngredients(recipe.ingredients, ratio)
+    : [];
+  const scaledCalories = recipe ? Math.round(recipe.calories * ratio) : 0;
 
   const toggleIngredient = (idx: number) => {
     setChecked((prev) => {
@@ -38,13 +58,38 @@ export default function RecipeDetail() {
 
   const handleShare = async () => {
     if (!recipe) return;
+    const body =
+      `🍲 Resep ${recipe.title} (${recipe.category})\n\n` +
+      `${recipe.description}\n\n` +
+      `🕐 ${recipe.time} • ${servings} porsi • ${scaledCalories} kkal\n\n` +
+      "🧺 Bahan:\n" +
+      scaledIngredients.map((i) => `• ${i}`).join("\n") +
+      "\n\n👨‍🍳 Cara membuat:\n" +
+      recipe.steps.map((s, idx) => `${idx + 1}. ${s}`).join("\n") +
+      "\n\nDari Resepku";
     try {
-      await Share.share({
-        message: `Lihat resep ${recipe.title} di Resepku!`,
-      });
+      await Share.share({ message: body });
     } catch (e) {
       console.log(e);
     }
+  };
+
+  const handleAddToShopping = () => {
+    if (!recipe) return;
+    const selected = scaledIngredients.filter((_, idx) => checked.has(idx));
+    const items = selected.length > 0 ? selected : scaledIngredients;
+    addToShopping(recipe.id, recipe.title, items);
+    Alert.alert(
+      "Ditambahkan ke Belanjaan",
+      `${items.length} bahan telah masuk daftar belanja.`,
+      [
+        { text: "Tutup", style: "cancel" },
+        {
+          text: "Lihat Daftar",
+          onPress: () => router.push("/shopping-list"),
+        },
+      ],
+    );
   };
 
   if (!recipe) {
@@ -97,7 +142,7 @@ export default function RecipeDetail() {
           <View style={styles.topRight}>
             <TouchableOpacity
               style={styles.roundBtn}
-              onPress={() => setFavorite((f) => !f)}
+              onPress={() => toggleFavorite(recipe.id)}
               activeOpacity={0.7}
             >
               <Ionicons
@@ -138,6 +183,13 @@ export default function RecipeDetail() {
         </View>
 
         <Text style={styles.description}>{recipe.description}</Text>
+
+        {ratio !== 1 && (
+          <Text style={styles.scaleHint}>
+            <Ionicons name="sync-outline" size={12} color={colors.primary} />
+            {"  "}Takaran bahan disesuaikan untuk {servings} porsi
+          </Text>
+        )}
 
         {/* Specs */}
         <View style={styles.specGrid}>
@@ -187,7 +239,7 @@ export default function RecipeDetail() {
           <View style={styles.specDivider} />
           <View style={styles.specBox}>
             <Ionicons name="flame-outline" size={20} color={colors.primary} />
-            <Text style={styles.specValue}>{recipe.calories} kkal</Text>
+            <Text style={styles.specValue}>{scaledCalories} kkal</Text>
             <Text style={styles.specLabel}>Kalori</Text>
           </View>
         </View>
@@ -195,12 +247,22 @@ export default function RecipeDetail() {
         {/* Ingredients */}
         <View style={styles.sectionHeaderRow}>
           <Text style={styles.sectionHeader}>Bahan-Bahan</Text>
-          <Text style={styles.doneText}>
-            {doneCount}/{recipe.ingredients.length} siap
-          </Text>
+          <View style={styles.ingHeaderRight}>
+            <Text style={styles.doneText}>
+              {doneCount}/{recipe.ingredients.length} siap
+            </Text>
+            <TouchableOpacity
+              style={styles.shopBtn}
+              onPress={handleAddToShopping}
+              activeOpacity={0.8}
+            >
+              <Ionicons name="cart-outline" size={14} color={colors.white} />
+              <Text style={styles.shopBtnText}>Belanja</Text>
+            </TouchableOpacity>
+          </View>
         </View>
         <View style={styles.ingredientsCard}>
-          {recipe.ingredients.map((item, idx) => {
+          {scaledIngredients.map((item, idx) => {
             const isChecked = checked.has(idx);
             return (
               <TouchableOpacity
@@ -256,7 +318,7 @@ export default function RecipeDetail() {
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 10 }]}>
         <TouchableOpacity
           style={styles.favBtn}
-          onPress={() => setFavorite((f) => !f)}
+          onPress={() => toggleFavorite(recipe.id)}
         >
           <Ionicons
             name={favorite ? "heart" : "heart-outline"}
@@ -266,11 +328,11 @@ export default function RecipeDetail() {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.cookBtn}
-          onPress={handleShare}
+          onPress={() => router.push(`/cook/${recipe.id}`)}
           activeOpacity={0.85}
         >
-          <Ionicons name="share-social" size={20} color={colors.white} />
-          <Text style={styles.cookBtnText}>Bagikan Resep</Text>
+          <Ionicons name="flame" size={20} color={colors.white} />
+          <Text style={styles.cookBtnText}>Mulai Masak</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -364,6 +426,17 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     marginTop: 8,
   },
+  scaleHint: {
+    fontSize: 12,
+    color: colors.primary,
+    fontWeight: "600",
+    backgroundColor: colors.primarySoft,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: radius.md,
+    marginTop: 10,
+    overflow: "hidden",
+  },
   specGrid: {
     flexDirection: "row",
     backgroundColor: colors.background,
@@ -399,6 +472,17 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   doneText: { fontSize: 13, color: colors.textSecondary, fontWeight: "600" },
+  ingHeaderRight: { flexDirection: "row", alignItems: "center", gap: 10 },
+  shopBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: colors.primary,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: radius.full,
+  },
+  shopBtnText: { color: colors.white, fontSize: 12, fontWeight: "700" },
   ingredientsCard: {
     backgroundColor: colors.background,
     borderRadius: radius.lg,

@@ -13,26 +13,31 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { cardShadow, colors, radius } from "../../constants/theme";
-import { CATEGORIES, getFeaturedRecipes, RECIPES } from "../../data/recipes";
+import {
+  CATEGORIES,
+  getFeaturedRecipes,
+  getRecipeById,
+  RECIPES,
+  searchRecipes,
+  type Recipe,
+} from "../../data/recipes";
+import { useRecipeContext } from "../../lib/RecipeContext";
 
 const FEATURED = getFeaturedRecipes(6);
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { history } = useRecipeContext();
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState<string>("Semua");
 
   const hero = RECIPES.find((r) => r.id === "1") ?? RECIPES[0];
 
-  const filtered =
-    category === "Semua"
-      ? RECIPES
-      : RECIPES.filter((r) => r.category === category);
+  const grid = searchRecipes(RECIPES, search, category).slice(0, 4);
 
-  const searched = filtered.filter((r) =>
-    r.title.toLowerCase().includes(search.toLowerCase()),
-  );
-  const grid = searched.slice(0, 4);
+  const historyItems = history
+    .map((id) => getRecipeById(id))
+    .filter((r): r is Recipe => r !== undefined);
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
@@ -46,8 +51,21 @@ export default function HomeScreen() {
             <Text style={styles.greeting}>Halo, Chef! 👋</Text>
             <Text style={styles.subGreeting}>Mau masak apa hari ini?</Text>
           </View>
-          <View style={styles.avatar}>
-            <Ionicons name="person" size={22} color={colors.primary} />
+          <View style={styles.headerActions}>
+            <TouchableOpacity
+              style={styles.cartBtn}
+              activeOpacity={0.7}
+              onPress={() => router.push("/shopping-list")}
+            >
+              <Ionicons
+                name="cart-outline"
+                size={20}
+                color={colors.textPrimary}
+              />
+            </TouchableOpacity>
+            {/* <View style={styles.avatar}>
+              <Ionicons name="person" size={22} color={colors.primary} />
+            </View> */}
           </View>
         </View>
 
@@ -55,7 +73,7 @@ export default function HomeScreen() {
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color={colors.textMuted} />
           <TextInput
-            placeholder="Cari resep favorit..."
+            placeholder="Cari resep atau bahan (mis. ayam, cabai)..."
             placeholderTextColor={colors.textMuted}
             style={styles.searchInput}
             value={search}
@@ -139,6 +157,42 @@ export default function HomeScreen() {
             );
           })}
         </ScrollView>
+
+        {/* Recently viewed */}
+        {historyItems.length > 0 && (
+          <>
+            <View style={styles.sectionHeaderRow}>
+              <Text style={styles.sectionHeading}>Baru Dilihat</Text>
+            </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.popularRow}
+            >
+              {historyItems.map((item) => (
+                <TouchableOpacity
+                  key={item.id}
+                  activeOpacity={0.8}
+                  style={styles.historyCard}
+                  onPress={() => router.push(`/recipe/${item.id}`)}
+                >
+                  <Image
+                    source={{ uri: item.image }}
+                    style={styles.historyImage}
+                    contentFit="cover"
+                    transition={200}
+                  />
+                  <View style={styles.historyBody}>
+                    <Text style={styles.historyTitle} numberOfLines={2}>
+                      {item.title}
+                    </Text>
+                    <Text style={styles.historyCategory}>{item.category}</Text>
+                  </View>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </>
+        )}
 
         {/* Popular */}
         <View style={styles.sectionHeaderRow}>
@@ -245,6 +299,16 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 18,
   },
+  headerActions: { flexDirection: "row", alignItems: "center", gap: 10 },
+  cartBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: colors.surface,
+    justifyContent: "center",
+    alignItems: "center",
+    ...cardShadow,
+  },
   greeting: { fontSize: 14, color: colors.textSecondary, fontWeight: "500" },
   subGreeting: { fontSize: 20, fontWeight: "800", color: colors.textPrimary },
   avatar: {
@@ -349,6 +413,34 @@ const styles = StyleSheet.create({
   },
   categoryTextActive: { color: colors.white },
   popularRow: { paddingBottom: 4 },
+  historyCard: {
+    width: 150,
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    marginRight: 12,
+    overflow: "hidden",
+    ...cardShadow,
+  },
+  historyImage: { width: "100%", height: 92, backgroundColor: colors.border },
+  historyBody: { padding: 10 },
+  historyTitle: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: colors.textPrimary,
+    minHeight: 34,
+  },
+  historyCategory: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: colors.primary,
+    backgroundColor: colors.primarySoft,
+    alignSelf: "flex-start",
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 5,
+    overflow: "hidden",
+    marginTop: 6,
+  },
   popularCard: {
     width: 200,
     backgroundColor: colors.surface,

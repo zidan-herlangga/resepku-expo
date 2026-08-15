@@ -13,22 +13,17 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { cardShadow, colors, radius } from "../../constants/theme";
-import { CATEGORIES, RECIPES, type Recipe } from "../../data/recipes";
+import { CATEGORIES, RECIPES, searchRecipes, type Recipe } from "../../data/recipes";
 
 export default function RecipeScreen() {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string>("Semua");
 
-  const filtered = useMemo(() => {
-    return RECIPES.filter((r) => {
-      const matchCategory = category === "Semua" || r.category === category;
-      const matchSearch = r.title
-        .toLowerCase()
-        .includes(search.toLowerCase().trim());
-      return matchCategory && matchSearch;
-    });
-  }, [search, category]);
+  const filtered = useMemo(
+    () => searchRecipes(RECIPES, search, category),
+    [search, category],
+  );
 
   const renderCard = ({ item }: { item: Recipe }) => (
     <TouchableOpacity
@@ -73,7 +68,7 @@ export default function RecipeScreen() {
       <View style={styles.searchBox}>
         <Ionicons name="search" size={20} color={colors.textMuted} />
         <TextInput
-          placeholder="Cari resep..."
+          placeholder="Cari resep atau bahan (mis. ayam, cabai)..."
           placeholderTextColor={colors.textMuted}
           style={styles.input}
           value={search}

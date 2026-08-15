@@ -25,7 +25,10 @@ export const CATEGORIES = [
   { key: "Dessert", icon: "ice-cream-outline" },
 ] as const;
 
-const img = (id: string) => `https://images.unsplash.com/${id}?q=80&w=800`;
+const img = (hash: string, file: string) => {
+  const enc = encodeURIComponent(file);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${hash}/${enc}/960px-${enc}`;
+};
 
 export const RECIPES: Recipe[] = [
   {
@@ -37,7 +40,7 @@ export const RECIPES: Recipe[] = [
     servings: 2,
     calories: 620,
     rating: 4.8,
-    image: img("photo-1598511757337-fe2cafc31ba0"),
+    image: img("2/24", "Ayam_geprek.png"),
     description:
       "Ayam goreng krispi yang digeprek bersama sambal bawang pedas dengan aroma minyak panas. Menu favorit sejuta umat yang mudah dibuat di rumah.",
     ingredients: [
@@ -72,7 +75,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 480,
     rating: 4.7,
-    image: img("photo-1553163147-622ab57be1c7"),
+    image: img("8/8b", "Sate_ayam-1.JPG"),
     description:
       "Sate ayam khas Madura dengan bumbu kacang yang gurih, disiram kecap dan ditaburi bawang merah goreng. Legendaris dan menggugah selera.",
     ingredients: [
@@ -107,7 +110,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 390,
     rating: 4.9,
-    image: img("photo-1559314809-0d155014e29e"),
+    image: img("0/05", "Soto_ayam.JPG"),
     description:
       "Soto ayam khas Lamongan dengan kuah kuning gurih, dilengkapi koya (kerupuk udang giling) dan suwiran ayam. Hangat dan menenangkan.",
     ingredients: [
@@ -144,7 +147,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 540,
     rating: 4.6,
-    image: img("photo-1598115008001-25d73d6f7c1f"),
+    image: img("f/f5", "Ayam_bakar_bumbu_rujak.jpg"),
     description:
       "Ayam bakar dengan bumbu rujak yang manis, pedas, dan pekat. Proses ungkep membuat bumbu meresap sempurna hingga ke tulang.",
     ingredients: [
@@ -179,7 +182,7 @@ export const RECIPES: Recipe[] = [
     servings: 6,
     calories: 650,
     rating: 5.0,
-    image: img("photo-1607029355145-96eae7544e3e"),
+    image: img("7/70", "Rendang_daging_sapi_asli_Padang.JPG"),
     description:
       "Rendang sapi asli Minang dengan santan dan rempah-rempah yang diolah perlahan hingga bumbu menyusut dan daging empuk. Masakan kaya rasa yang dinobatkan terlezat di dunia.",
     ingredients: [
@@ -215,7 +218,7 @@ export const RECIPES: Recipe[] = [
     servings: 5,
     calories: 420,
     rating: 4.8,
-    image: img("photo-1476224203421-9ac39bcb3327"),
+    image: img("a/af", "Oxtail_soup_with_sliced_bread-93321.jpg"),
     description:
       "Sup buntut sapi dengan kuah bening gurih dan rempah harum. Dagingnya empuk, kuahnya segar, cocok untuk hidangan keluarga di akhir pekan.",
     ingredients: [
@@ -251,7 +254,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 460,
     rating: 4.5,
-    image: img("photo-1602470520998-f4a52199a3d6"),
+    image: img("4/40", "Semur_Daging_Kentang.JPG"),
     description:
       "Semur daging sapi dengan kuah kecap manis yang kental dan aromatik. Gurih manisnya pas menemani nasi hangat dengan taburan bawang goreng.",
     ingredients: [
@@ -286,7 +289,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 520,
     rating: 4.6,
-    image: img("photo-1544025162-d76694265947"),
+    image: img("2/25", "Sate_kambing_dan_nasi.jpg"),
     description:
       "Sate kambing empuk dengan bumbu kecap dan potongan cabai rawit. Tidak bau prengus, karena dimarinasi dengan nanas dan diolah dengan benar.",
     ingredients: [
@@ -318,7 +321,7 @@ export const RECIPES: Recipe[] = [
     servings: 3,
     calories: 380,
     rating: 4.7,
-    image: img("photo-1467003909585-2f8a72700288"),
+    image: img("f/ff", "Gurame_bakar_kecap_1.JPG"),
     description:
       "Ikan bakar dengan bumbu rujak khas Indonesia: pedas, asam, dan manis. Daging ikan yang gurih berpadu sempurna dengan bumbu yang meresap.",
     ingredients: [
@@ -353,7 +356,7 @@ export const RECIPES: Recipe[] = [
     servings: 3,
     calories: 350,
     rating: 4.6,
-    image: img("photo-1580476262798-bddd9f4b7369"),
+    image: img("8/81", "Udang_balado_masakan_Padang.jpg"),
     description:
       "Udang segar berselimut saus padang yang manis, pedas, dan kental. Hidangan restoran seafood favorit yang bisa dibuat sendiri di rumah.",
     ingredients: [
@@ -388,7 +391,7 @@ export const RECIPES: Recipe[] = [
     servings: 3,
     calories: 410,
     rating: 4.5,
-    image: img("photo-1546069901-ba9599a7e63c"),
+    image: img("2/2d", "Pepes_ikan_emas_(pais_lauk_mas)_Sunda.jpg"),
     description:
       "Ikan mas kukus dibungkus daun pisang bersama bumbu kuning dan kemangi. Aromanya semerbak, rasanya gurih dan segar khas Sunda.",
     ingredients: [
@@ -423,7 +426,7 @@ export const RECIPES: Recipe[] = [
     servings: 3,
     calories: 320,
     rating: 4.4,
-    image: img("photo-1540420773420-3366772f4999"),
+    image: img("2/26", "Gado_gado_jakarta.jpg"),
     description:
       "Aneka sayuran rebus dengan saus kacang yang gurih, diberi tahu, tempe, telur, dan kerupuk. Salad khas Indonesia yang sehat dan mengenyangkan.",
     ingredients: [
@@ -462,7 +465,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 180,
     rating: 4.3,
-    image: img("photo-1546069901-ba9599a7e63c"),
+    image: img("5/58", "Sayur_asem_vegetable_soup.jpg"),
     description:
       "Sayur asem dengan kuah asam segar dari asam jawa dan beragam sayuran. Menu pendamping nasi dan lauk yang menyehatkan.",
     ingredients: [
@@ -500,7 +503,7 @@ export const RECIPES: Recipe[] = [
     servings: 2,
     calories: 340,
     rating: 4.4,
-    image: img("photo-1512058564366-18510be2db19"),
+    image: img("3/34", "Tahu_telur_in_Banyuwangi.jpg"),
     description:
       "Tahu goreng dan telur dadar yang disiram bumbu kacang petis khas Jawa Timur. Disajikan dengan lontong, tauge, dan kerupuk.",
     ingredients: [
@@ -535,7 +538,7 @@ export const RECIPES: Recipe[] = [
     servings: 2,
     calories: 520,
     rating: 4.9,
-    image: img("photo-1512058564366-18510be2db19"),
+    image: img("4/46", "Nasi_Goreng_Kampung.jpg"),
     description:
       "Nasi goreng khas kampung dengan kencur dan terasi yang wangi, disajikan dengan telur ceplok, kerupuk, dan acar. Klasik yang selalu berhasil.",
     ingredients: [
@@ -570,7 +573,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 480,
     rating: 4.7,
-    image: img("photo-1585032226651-759b368d7246"),
+    image: img("a/a6", "Nasi_uduk_netherlands.jpg"),
     description:
       "Nasi uduk yang wangi dengan santan, daun pandan, dan rempah. Cocok disantap bersama ayam goreng, sambal kacang, dan kerupuk.",
     ingredients: [
@@ -601,7 +604,7 @@ export const RECIPES: Recipe[] = [
     servings: 2,
     calories: 490,
     rating: 4.5,
-    image: img("photo-1555126634-323283e090fa"),
+    image: img("f/f0", "Mi_Goreng_GM.jpg"),
     description:
       "Mie goreng dengan cita rasa manis khas Jawa, kaya sayuran dan bakso. Disajikan dengan telur dan acar timun yang segar.",
     ingredients: [
@@ -636,7 +639,7 @@ export const RECIPES: Recipe[] = [
     servings: 6,
     calories: 310,
     rating: 4.8,
-    image: img("photo-1547592180-85f173990554"),
+    image: img("2/28", "Bakso_mi_bihun.jpg"),
     description:
       "Bakso sapi kenyal homemade dengan kuah kaldu yang gurih dan segar. Disajikan dengan mi, tahu, dan taburan bawang goreng.",
     ingredients: [
@@ -669,7 +672,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 290,
     rating: 4.4,
-    image: img("photo-1559314809-0d155014e29e"),
+    image: img("6/6a", "Liat_Portal_for_Foodie_Disorder_-_Chicken_Soup_with_Rice_Noodles.jpg"),
     description:
       "Sup ayam bening dengan bumbu rempah seperti kayu manis dan kapulaga. Hangat, segar, dan menyehatkan untuk seluruh keluarga.",
     ingredients: [
@@ -704,7 +707,7 @@ export const RECIPES: Recipe[] = [
     servings: 5,
     calories: 430,
     rating: 4.7,
-    image: img("photo-1547592168048-2f89d5a0c939"),
+    image: img("d/dc", "Beef_ribs_soup.jpg"),
     description:
       "Sop iga sapi dengan kuah bening gurih dari rebusan iga yang lama. Dagingnya empuk lepas dari tulang, kaldunya kaya rasa.",
     ingredients: [
@@ -738,7 +741,7 @@ export const RECIPES: Recipe[] = [
     servings: 2,
     calories: 280,
     rating: 4.6,
-    image: img("photo-1544145945-f90425340c7e"),
+    image: img("4/48", "Es_Teller_77.jpg"),
     description:
       "Es teler dengan alpukat, kelapa muda, dan nangka yang disiram sirup merah, kental manis, dan susu. Minuman segar khas Indonesia.",
     ingredients: [
@@ -767,7 +770,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 260,
     rating: 4.8,
-    image: img("photo-1587314168485-3236d6710814"),
+    image: img("d/d5", "Cendol_pulut.jpg"),
     description:
       "Cendol kenyal lembut disiram santan gurih dan gula merah cair. Minuman tradisional yang menyegarkan di siang hari.",
     ingredients: [
@@ -794,7 +797,7 @@ export const RECIPES: Recipe[] = [
     servings: 3,
     calories: 300,
     rating: 4.5,
-    image: img("photo-1546173159-315724a31696"),
+    image: img("9/91", "Es_Doger_1.JPG"),
     description:
       "Es doger khas Bandung: es serut lembut bercampur kacang merah, nangka, ketan hitam, dan susu kental manis. Manis dan creamy.",
     ingredients: [
@@ -823,7 +826,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 180,
     rating: 4.4,
-    image: img("photo-1509042239860-f550ce710b93"),
+    image: img("0/0e", "Bandrek_Bandung.JPG"),
     description:
       "Minuman hangat khas Sunda dengan jahe merah, gula merah, dan rempah. Menghangatkan tubuh di malam hari atau saat cuaca dingin.",
     ingredients: [
@@ -853,7 +856,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 220,
     rating: 4.7,
-    image: img("photo-1619594645392-5fbf27a55e0e"),
+    image: img("5/50", "Klepon_Khas_Tulungagung.jpg"),
     description:
       "Bola-bola ketan hijau berisi gula merah yang lumer, dibaluri kelapa parut. Jajanan pasar legendaris yang manis dan kenyal.",
     ingredients: [
@@ -883,7 +886,7 @@ export const RECIPES: Recipe[] = [
     servings: 5,
     calories: 310,
     rating: 4.6,
-    image: img("photo-1565958011703-44f9829ba187"),
+    image: img("e/e2", "Kolak_Pisang_dan_Ubi.jpg"),
     description:
       "Kolak pisang dan ubi kuning dalam kuah santan gula merah yang hangat. Menu takjil favorit yang manis, creamy, dan memanjakan.",
     ingredients: [
@@ -913,7 +916,7 @@ export const RECIPES: Recipe[] = [
     servings: 3,
     calories: 290,
     rating: 4.5,
-    image: img("photo-1518791841217-8f162f1e1131"),
+    image: img("0/0f", "Pisang_Goreng.jpg"),
     description:
       "Pisang goreng berlapis tepung krispi yang renyah di luar, lembut di dalam. Camilan sore yang sulit ditolak, nikmat dengan cokelat atau keju.",
     ingredients: [
@@ -945,7 +948,7 @@ export const RECIPES: Recipe[] = [
     servings: 4,
     calories: 240,
     rating: 4.4,
-    image: img("photo-1551024506-0bccd828d307"),
+    image: img("8/8c", "Kue_dadar_gulung.JPG"),
     description:
       "Kulit dadar hijau pandan yang lembut berisi unti kelapa manis. Jajanan pasar klasik dengan cita rasa manis dan gurih yang pas.",
     ingredients: [
@@ -961,6 +964,203 @@ export const RECIPES: Recipe[] = [
       "Potong dadar gulung miring dan sajikan.",
     ],
   },
+  {
+    id: "29",
+    title: "Teh Telang",
+    category: "Minuman",
+    time: "15 mnt",
+    difficulty: "Mudah",
+    servings: 4,
+    calories: 15,
+    rating: 4.6,
+    image: img("e/e7", "Teh_Bunga_Telang.jpg"),
+    description:
+      "Teh biru alami dari bunga telang (butterfly pea) yang menenangkan, kaya antioksidan dan bebas kafein. Berubah ungu cantik saat diberi perasan lemon.",
+    ingredients: [
+      "1 genggam bunga telang kering (atau 15 kuntum segar)",
+      "1 liter air panas",
+      "2 sdm madu (atau gula sesuai selera)",
+      "1/2 buah lemon (peras, opsional)",
+      "Es batu secukupnya",
+    ],
+    steps: [
+      "Seduh bunga telang dengan air panas selama 5-10 menit hingga air berwarna biru pekat.",
+      "Saring dan biarkan dingin, atau dinginkan di kulkas.",
+      "Tambahkan madu, aduk rata.",
+      "Sajikan dingin dengan es batu.",
+      "Opsional: tuang perasan lemon, warna teh akan berubah ungu.",
+    ],
+  },
+  {
+    id: "30",
+    title: "Bakso Sapi",
+    category: "Sup & Kuah",
+    time: "90 mnt",
+    difficulty: "Menengah",
+    servings: 6,
+    calories: 320,
+    rating: 4.7,
+    image: img("2/27", "Bakso_Daging_Sapi.jpg"),
+    description:
+      "Bola daging sapi kenyal dengan kuah kaldu gurih, disajikan dengan mie, tahu goreng, dan sambal. Street food favorit sepanjang masa.",
+    ingredients: [
+      "500 gr daging sapi giling (dingin)",
+      "100 gr tepung tapioka",
+      "1 butir telur",
+      "4 siung bawang putih (haluskan)",
+      "2 sdt garam",
+      "1 sdt merica bubuk",
+      "1/2 sdt baking powder",
+      "Es batu secukupnya",
+      "2 liter air kaldu sapi",
+      "3 batang daun bawang (iris)",
+      "5 sdm bawang goreng",
+      "200 gr mie kuning atau bihun (seduh)",
+    ],
+    steps: [
+      "Campur daging giling, bawang putih, garam, merica, dan es batu, haluskan hingga kalis.",
+      "Tambahkan tepung tapioka dan telur, aduk rata.",
+      "Didihkan air kaldu dengan api sedang.",
+      "Bulatkan adonan daging dengan tangan, masukkan ke air kaldu mendidih.",
+      "Masak hingga bakso mengapung, angkat dan tiriskan.",
+      "Sajikan bakso dengan kuah, mie, daun bawang, bawang goreng, dan sambal.",
+    ],
+  },
+  {
+    id: "31",
+    title: "Mie Goreng",
+    category: "Nasi & Mie",
+    time: "30 mnt",
+    difficulty: "Mudah",
+    servings: 2,
+    calories: 480,
+    rating: 4.6,
+    image: img("a/a0", "Mie_Goreng_(Solok,_Indonesia).jpg"),
+    description:
+      "Mie goreng Jawa yang harum dengan bumbu bawang dan sentuhan manis kecap, lengkap dengan telur, sayur, dan kerupuk. Ada di semua warung Indonesia.",
+    ingredients: [
+      "250 gr mie telur basah (atau 2 bungkus mie instan)",
+      "2 butir telur",
+      "100 gr sawi hijau atau caisim (potong)",
+      "100 gr kubis (iris)",
+      "3 siung bawang putih (cincang)",
+      "3 butir bawang merah (iris)",
+      "3 sdm kecap manis",
+      "1 sdt saus tiram",
+      "1/2 sdt merica bubuk",
+      "1/2 sdt kaldu bubuk",
+      "2 sdm minyak goreng",
+      "Kerupuk untuk pelengkap",
+    ],
+    steps: [
+      "Rebus mie setengah matang, tiriskan, campur dengan sedikit kecap manis.",
+      "Panaskan minyak, tumis bawang merah dan bawang putih hingga harum.",
+      "Masukkan telur, orak-arik hingga matang.",
+      "Tambahkan sayur, tumis hingga layu.",
+      "Masukkan mie, kecap manis, saus tiram, merica, dan kaldu. Aduk rata dengan api besar.",
+      "Angkat dan sajikan dengan kerupuk.",
+    ],
+  },
+  {
+    id: "32",
+    title: "Es Pisang Ijo",
+    category: "Dessert",
+    time: "60 mnt",
+    difficulty: "Menengah",
+    servings: 4,
+    calories: 310,
+    rating: 4.5,
+    image: img("4/4d", "Es_Pisang_Ijo_Tradisional_Khas_Makassar.jpg"),
+    description:
+      "Pisang terbungkus adonan tepung hijau pandan, disiram saus santan kental dan sirup merah, dinikmati dingin dengan es serut. Khas Makassar.",
+    ingredients: [
+      "6 buah pisang raja atau kepok (kukus)",
+      "150 gr tepung terigu",
+      "50 gr tepung beras",
+      "300 ml santan kental",
+      "1 sdt pasta pandan",
+      "1/2 sdt garam",
+      "Untuk saus: 400 ml santan kental, 2 sdm tepung beras, 1 lembar daun pandan, 1/2 sdt garam",
+      "Sirup merah atau cocopandan secukupnya",
+      "Es batu serut secukupnya",
+    ],
+    steps: [
+      "Kukus pisang hingga matang, sisihkan.",
+      "Campur tepung terigu, tepung beras, santan, pasta pandan, dan garam menjadi adonan.",
+      "Masak adonan di atas api kecil sambil diaduk hingga kental dan matang, dinginkan.",
+      "Ambil selembar adonan, bungkus satu buah pisang, kukus lagi selama 15 menit.",
+      "Masak saus santan bersama tepung beras, daun pandan, dan garam hingga mengental.",
+      "Sajikan pisang ijo dengan saus santan, es serut, dan sirup merah.",
+    ],
+  },
+  {
+    id: "33",
+    title: "Gado-Gado",
+    category: "Sayur",
+    time: "40 mnt",
+    difficulty: "Mudah",
+    servings: 4,
+    calories: 380,
+    rating: 4.6,
+    image: img("3/30", "Gado-gado_in_Jakarta.JPG"),
+    description:
+      "Sayuran rebus dengan siraman saus kacang kental, dilengkapi tahu, tempe, dan kerupuk. Salad khas Indonesia yang segar dan gurih.",
+    ingredients: [
+      "1 ikat kacang panjang (potong, rebus)",
+      "2 buah wortel (iris tipis, rebus)",
+      "200 gr kubis (iris, rebus)",
+      "200 gr taoge (seduh air panas)",
+      "4 butir telur rebus (belah)",
+      "1 papan tahu (goreng, potong)",
+      "1 papan tempe (goreng, potong)",
+      "2 buah timun (iris)",
+      "1 genggam kacang tanah goreng untuk taburan",
+      "Kerupuk secukupnya",
+      "Untuk saus: 250 gr kacang tanah goreng, 3 siung bawang putih, 5 buah cabai rawit, 3 sdm gula merah, 2 sdm kecap manis, 1/2 sdt garam, 300 ml air",
+    ],
+    steps: [
+      "Haluskan kacang tanah, bawang putih, cabai, gula merah, dan garam.",
+      "Tuang air dan masak saus kacang hingga mengental, tambahkan kecap manis.",
+      "Tata sayuran, tahu, tempe, telur, dan timun di atas piring.",
+      "Siram saus kacang di atasnya.",
+      "Taburi kacang goreng, beri kerupuk, dan sajikan.",
+    ],
+  },
+  {
+    id: "34",
+    title: "Ikan Bakar",
+    category: "Seafood",
+    time: "50 mnt",
+    difficulty: "Menengah",
+    servings: 4,
+    calories: 340,
+    rating: 4.7,
+    image: img("9/98", "Ikan_Bakar_3.jpg"),
+    description:
+      "Ikan bakar bumbu kecap dengan aroma asap yang menggoda, dibalut sambal dan lalapan segar. Cocok untuk makan bersama keluarga.",
+    ingredients: [
+      "2 ekor ikan kakap atau gurame (bersihkan, kerat)",
+      "4 siung bawang putih",
+      "6 butir bawang merah",
+      "3 buah cabai merah",
+      "1 ruas jahe",
+      "1 sdt kunyit bubuk",
+      "4 sdm kecap manis",
+      "1 sdt garam",
+      "1/2 sdt merica bubuk",
+      "1 buah jeruk nipis",
+      "Lalapan: timun, kemangi, dan daun selada secukupnya",
+      "Sambal kecap secukupnya",
+    ],
+    steps: [
+      "Lumuri ikan dengan air jeruk nipis dan garam, diamkan 15 menit.",
+      "Haluskan bawang putih, bawang merah, cabai, jahe, kunyit, dan garam.",
+      "Tumis bumbu hingga harum, tambahkan kecap manis dan merica.",
+      "Balurkan bumbu ke seluruh permukaan dan bagian dalam ikan.",
+      "Bakar ikan di atas bara atau teflon, olesi sisa bumbu, balik hingga matang merata.",
+      "Sajikan dengan lalapan dan sambal kecap.",
+    ],
+  },
 ];
 
 export const getRecipeById = (id: string | string[]) => {
@@ -970,3 +1170,60 @@ export const getRecipeById = (id: string | string[]) => {
 
 export const getFeaturedRecipes = (count = 6) =>
   [...RECIPES].sort((a, b) => b.rating - a.rating).slice(0, count);
+
+const normalizeQuery = (query: string) =>
+  query
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+
+export function searchRecipes(
+  recipes: Recipe[],
+  query: string,
+  category = "Semua",
+) {
+  const tokens = normalizeQuery(query);
+  return recipes.filter((r) => {
+    const matchCategory = category === "Semua" || r.category === category;
+    if (!matchCategory) return false;
+    if (tokens.length === 0) return true;
+    const haystack = [r.title, r.category, ...r.ingredients]
+      .join(" ")
+      .toLowerCase();
+    return tokens.every((t) => haystack.includes(t));
+  });
+}
+
+const QTY_RE = /^(\d+(?:[.,]\d+)?|\d+\s*\/\s*\d+)(\s+.*)$/;
+
+const parseQuantity = (s: string): number | null => {
+  const fraction = s.match(/^\d+\s*\/\s*(\d+)\b/);
+  if (fraction) {
+    const [a, b] = s.split("/");
+    return Number(a) / Number(b);
+  }
+  const n = s.match(/^(\d+(?:[.,]\d+)?)\b/);
+  return n ? Number(n[1].replace(",", ".")) : null;
+};
+
+const formatQuantity = (n: number): string => {
+  const rounded = Math.round(n * 100) / 100;
+  if (Number.isInteger(rounded)) return String(rounded);
+  const str = rounded.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+  return str.replace(".", ",");
+};
+
+export function scaleIngredients(
+  ingredients: string[],
+  ratio: number,
+): string[] {
+  if (ratio === 1) return ingredients;
+  return ingredients.map((ing) => {
+    const m = ing.match(QTY_RE);
+    if (!m) return ing;
+    const qty = parseQuantity(m[1]);
+    if (qty === null) return ing;
+    return `${formatQuantity(qty * ratio)}${m[2]}`;
+  });
+}

@@ -52,6 +52,19 @@ const TabsLayout = () => {
         }}
       />
       <Tabs.Screen
+        name="favorites"
+        options={{
+          title: "Favorit",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "heart" : "heart-outline"}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="about"
         options={{
           title: "Tentang",
