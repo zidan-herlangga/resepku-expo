@@ -1,98 +1,430 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
+import React from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { cardShadow, colors, radius } from "../../constants/theme";
+import { CATEGORIES, getFeaturedRecipes, RECIPES } from "../../data/recipes";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const FEATURED = getFeaturedRecipes(6);
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const router = useRouter();
+  const [search, setSearch] = React.useState("");
+  const [category, setCategory] = React.useState<string>("Semua");
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  const hero = RECIPES.find((r) => r.id === "1") ?? RECIPES[0];
+
+  const filtered =
+    category === "Semua"
+      ? RECIPES
+      : RECIPES.filter((r) => r.category === category);
+
+  const searched = filtered.filter((r) =>
+    r.title.toLowerCase().includes(search.toLowerCase()),
+  );
+  const grid = searched.slice(0, 4);
+
+  return (
+    <SafeAreaView style={styles.container} edges={["top"]}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scroll}
+      >
+        {/* Header */}
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.greeting}>Halo, Chef! 👋</Text>
+            <Text style={styles.subGreeting}>Mau masak apa hari ini?</Text>
+          </View>
+          <View style={styles.avatar}>
+            <Ionicons name="person" size={22} color={colors.primary} />
+          </View>
+        </View>
+
+        {/* Search */}
+        <View style={styles.searchBar}>
+          <Ionicons name="search" size={20} color={colors.textMuted} />
+          <TextInput
+            placeholder="Cari resep favorit..."
+            placeholderTextColor={colors.textMuted}
+            style={styles.searchInput}
+            value={search}
+            onChangeText={setSearch}
+          />
+          <TouchableOpacity
+            style={styles.filterBtn}
+            activeOpacity={0.7}
+            onPress={() => router.push("/recipe")}
+          >
+            <Ionicons name="options-outline" size={18} color={colors.white} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Hero card */}
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => router.push(`/recipe/${hero.id}`)}
+        >
+          <Image
+            source={{ uri: hero.image }}
+            style={styles.heroImage}
+            contentFit="cover"
+            transition={250}
+          />
+          <LinearGradient
+            colors={["transparent", "rgba(0,0,0,0.75)"]}
+            style={styles.heroOverlay}
+          />
+          <View style={styles.heroContent}>
+            <View style={styles.heroBadge}>
+              <Ionicons name="star" size={12} color="#FFD166" />
+              <Text style={styles.heroBadgeText}>{hero.rating}</Text>
+            </View>
+            <Text style={styles.heroTitle} numberOfLines={1}>
+              {hero.title}
+            </Text>
+            <View style={styles.heroMetaRow}>
+              <Ionicons name="time-outline" size={13} color="#FFE3DC" />
+              <Text style={styles.heroMeta}>{hero.time}</Text>
+              <View style={styles.heroDot} />
+              <Ionicons name="flame-outline" size={13} color="#FFE3DC" />
+              <Text style={styles.heroMeta}>{hero.calories} kkal</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
+
+        {/* Categories */}
+        <Text style={[styles.sectionHeading, { marginTop: 20 }]}>Kategori</Text>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={[styles.categoryScroll, { marginTop: 7 }]}
+        >
+          {CATEGORIES.map((cat) => {
+            const active = category === cat.key;
+            return (
+              <TouchableOpacity
+                key={cat.key}
+                activeOpacity={0.8}
+                onPress={() => setCategory(cat.key)}
+                style={[
+                  styles.categoryChip,
+                  active && styles.categoryChipActive,
+                ]}
+              >
+                <Ionicons
+                  name={cat.icon}
+                  size={15}
+                  color={active ? colors.white : colors.textSecondary}
+                />
+                <Text
+                  style={[
+                    styles.categoryText,
+                    active && styles.categoryTextActive,
+                  ]}
+                >
+                  {cat.key}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+
+        {/* Popular */}
+        <View style={styles.sectionHeaderRow}>
+          <Text style={styles.sectionHeading}>Resep Populer</Text>
+          <TouchableOpacity onPress={() => router.push("/recipe")}>
+            <Text style={styles.seeAllText}>Lihat Semua</Text>
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.popularRow}
+        >
+          {FEATURED.map((item) => (
+            <TouchableOpacity
+              key={item.id}
+              activeOpacity={0.8}
+              style={styles.popularCard}
+              onPress={() => router.push(`/recipe/${item.id}`)}
+            >
+              <Image
+                source={{ uri: item.image }}
+                style={styles.popularImage}
+                contentFit="cover"
+                transition={200}
+              />
+              <View style={styles.ratingPill}>
+                <Ionicons name="star" size={11} color="#FFD166" />
+                <Text style={styles.ratingPillText}>{item.rating}</Text>
+              </View>
+              <View style={styles.popularContent}>
+                <Text style={styles.popularTitle} numberOfLines={1}>
+                  {item.title}
+                </Text>
+                <View style={styles.popularMeta}>
+                  <Ionicons
+                    name="time-outline"
+                    size={12}
+                    color={colors.textSecondary}
+                  />
+                  <Text style={styles.popularMetaText}>{item.time}</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
+        {/* Grid */}
+        <View style={styles.sectionHeaderRow}>
+          <Text style={styles.sectionHeading}>
+            {category === "Semua" ? "Semua Resep" : `Kategori ${category}`}
+          </Text>
+          <TouchableOpacity onPress={() => router.push("/recipe")}>
+            <Text style={styles.seeAllText}>Lihat Semua</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.grid}>
+          {grid.map((item) => (
+            <TouchableOpacity
+              key={item.id}
+              activeOpacity={0.8}
+              style={styles.gridCard}
+              onPress={() => router.push(`/recipe/${item.id}`)}
+            >
+              <Image
+                source={{ uri: item.image }}
+                style={styles.gridImage}
+                contentFit="cover"
+                transition={200}
+              />
+              <View style={styles.gridBody}>
+                <Text style={styles.gridTitle} numberOfLines={2}>
+                  {item.title}
+                </Text>
+                <View style={styles.gridMeta}>
+                  <Text style={styles.gridCategory}>{item.category}</Text>
+                  <View style={styles.gridMetaRight}>
+                    <Ionicons
+                      name="time-outline"
+                      size={12}
+                      color={colors.textSecondary}
+                    />
+                    <Text style={styles.gridMetaText}>{item.time}</Text>
+                  </View>
+                </View>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: { flex: 1, backgroundColor: colors.background },
+  scroll: { paddingHorizontal: 20, paddingBottom: 32 },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 8,
+    marginBottom: 18,
   },
-  stepContainer: {
-    gap: 8,
+  greeting: { fontSize: 14, color: colors.textSecondary, fontWeight: "500" },
+  subGreeting: { fontSize: 20, fontWeight: "800", color: colors.textPrimary },
+  avatar: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: colors.primarySoft,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  searchBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: colors.surface,
+    paddingLeft: 16,
+    paddingVertical: 6,
+    borderRadius: radius.lg,
+    ...cardShadow,
+    marginBottom: 20,
+  },
+  searchInput: {
+    marginLeft: 10,
+    flex: 1,
+    fontSize: 15,
+    color: colors.textPrimary,
+    paddingVertical: 8,
+  },
+  filterBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: colors.primary,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 8,
+  },
+  heroImage: {
+    width: "100%",
+    height: 210,
+    borderRadius: radius.xl,
+    backgroundColor: colors.border,
+  },
+  heroOverlay: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 160,
+    borderRadius: radius.xl,
+  },
+  heroContent: { position: "absolute", left: 16, right: 16, bottom: 16 },
+  heroBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: 4,
+    backgroundColor: "rgba(0,0,0,0.55)",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radius.full,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  heroBadgeText: { color: colors.white, fontSize: 12, fontWeight: "700" },
+  heroTitle: {
+    fontSize: 20,
+    fontWeight: "800",
+    color: colors.white,
+    marginBottom: 6,
   },
+  heroMetaRow: { flexDirection: "row", alignItems: "center", gap: 5 },
+  heroMeta: { color: "#FFE3DC", fontSize: 13, fontWeight: "500" },
+  heroDot: { width: 3, height: 3, borderRadius: 2, backgroundColor: "#FFE3DC" },
+  sectionHeading: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: colors.textPrimary,
+  },
+  sectionHeaderRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 22,
+    marginBottom: 12,
+  },
+  seeAllText: { fontSize: 14, color: colors.primary, fontWeight: "700" },
+  categoryScroll: { paddingBottom: 4 },
+  categoryChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    backgroundColor: colors.chipInactive,
+    borderRadius: radius.full,
+    marginRight: 10,
+  },
+  categoryChipActive: { backgroundColor: colors.chipActive },
+  categoryText: {
+    fontSize: 13,
+    color: colors.textSecondary,
+    fontWeight: "600",
+  },
+  categoryTextActive: { color: colors.white },
+  popularRow: { paddingBottom: 4 },
+  popularCard: {
+    width: 200,
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    marginRight: 14,
+    overflow: "hidden",
+    ...cardShadow,
+  },
+  popularImage: { width: "100%", height: 110, backgroundColor: colors.border },
+  ratingPill: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+    backgroundColor: "rgba(0,0,0,0.55)",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: radius.full,
+  },
+  ratingPillText: { color: colors.white, fontSize: 11, fontWeight: "700" },
+  popularContent: { padding: 12 },
+  popularTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: colors.textPrimary,
+    marginBottom: 6,
+  },
+  popularMeta: { flexDirection: "row", alignItems: "center", gap: 4 },
+  popularMetaText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+    fontWeight: "500",
+  },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+  gridCard: {
+    width: "48.5%",
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    overflow: "hidden",
+    marginBottom: 14,
+    ...cardShadow,
+  },
+  gridImage: {
+    width: "100%",
+    height: 105,
+    backgroundColor: colors.border,
+  },
+  gridBody: { padding: 10 },
+  gridTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: colors.textPrimary,
+    minHeight: 36,
+  },
+  gridMeta: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 8,
+  },
+  gridCategory: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: colors.primary,
+    backgroundColor: colors.primarySoft,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    overflow: "hidden",
+  },
+  gridMetaRight: { flexDirection: "row", alignItems: "center", gap: 3 },
+  gridMetaText: { fontSize: 11, color: colors.textSecondary },
 });

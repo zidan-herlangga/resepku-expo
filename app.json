@@ -38,11 +38,34 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-navigation-bar",
+        {
+          "backgroundColor": "#00000000",
+          "barStyle": "dark",
+          "visibility": "hidden",
+          "behavior": "inset-swipe",
+          "position": "absolute"
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "expo-navigation-bar": {
+        "backgroundColor": "#00000000",
+        "barStyle": "dark",
+        "visibility": "hidden",
+        "behavior": "inset-swipe",
+        "position": "absolute"
+      },
+      "eas": {
+        "projectId": "cd2f155a-43aa-424f-98a1-fd1457fae550"
+      }
     }
   }
 }
