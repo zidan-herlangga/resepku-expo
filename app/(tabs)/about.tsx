@@ -5,6 +5,7 @@ import * as StoreReview from "expo-store-review";
 import React, { useState } from "react";
 import {
   Alert,
+  Image,
   Linking,
   Modal,
   ScrollView,
@@ -120,7 +121,25 @@ export default function AboutScreen() {
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
           >
-            <Ionicons name="restaurant" size={38} color={colors.white} />
+            {/* <Ionicons name="restaurant" size={38} color={colors.white} /> */}
+            {/* menjadi gambar dari assets */}
+            <View
+              style={{
+                width: 90,
+                height: 90,
+                borderRadius: 45,
+                overflow: "hidden",
+              }}
+            >
+              {/* center */}
+              <Image
+                source={require("../../assets/images/android-icon-monochrome.png")}
+                style={{
+                  width: 90,
+                  height: 90,
+                }}
+              />
+            </View>
           </LinearGradient>
           <Text style={styles.appName}>Resepku</Text>
           <Text style={styles.tagline}>
